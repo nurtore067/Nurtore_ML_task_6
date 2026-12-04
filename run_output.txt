@@ -1,0 +1,46 @@
+============================== Part A
+days_since_last_login mean by churned: {0: 3.5, 1: 55.9}
+CV precision@10%: mean 0.548, std 0.030, min 0.492, max 0.600  (base churn rate 0.148)
+churn_scores.csv (4000, 2)
+============================== Part B
+k=2  silhouette=0.335  inertia=7061  GMM BIC=15157
+k=3  silhouette=0.434  inertia=4681  GMM BIC=13082
+k=4  silhouette=0.546  inertia=2606  GMM BIC=11964
+k=5  silhouette=0.480  inertia=2264  GMM BIC=10760
+k=6  silhouette=0.396  inertia=1970  GMM BIC=9238
+k=7  silhouette=0.377  inertia=1725  GMM BIC=9320
+k=8  silhouette=0.363  inertia=1588  GMM BIC=9416
+         monthly_spend_tg  data_gb  ...  topups_per_month    n
+segment                             ...                       
+0                  8642.0     19.6  ...               6.0  387
+1                  8676.0     40.7  ...               4.0  703
+2                  2976.5      4.1  ...               2.0  300
+3                  8201.5      8.2  ...               5.0  610
+
+[4 rows x 6 columns]
+largest |robust z| (rank 35..45): [10.3 10.2  9.8  9.4  8.4  6.6  3.3  3.1  3.1  3.1  3. ]
+records with |z| > 6: 40
+overlap with IsolationForest top-40: 3
+unusual.csv 40
+============================== Part C
+train desk vs topic:
+ topic  account  billing  device  network
+0                                       
+K4           0        4     313        3
+M2         334        3       1        1
+R7           2        0       1      441
+T9           1      490       3        3
+CV macro-F1 (ref line removed): mean 0.833, std 0.021
+CV macro-F1 if ref line kept: 0.987  (inflated, shortcut)
+test: desk vs predicted topic:
+ col_0  account  billing  device  network
+0                                       
+K4          60      105      53       92
+M2          53      102      48       96
+R7          62      100      51       76
+T9          58       93      49      102
+account : to, my, registered twice, by mistake, registered, twice by, mistake, number, the app, app
+billing : payment, was, month, not, fee, price, last, the last, refund, please refund
+device : router, the router, sim, of the, the modem, modem, set, phone, of, the
+network : keeps, dropping, the signal, keeps dropping, signal, signal keeps, any website, website, reach, cannot reach
+topics.csv (1200, 2) {'billing': 400, 'network': 366, 'account': 233, 'device': 201}
